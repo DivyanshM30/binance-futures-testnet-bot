@@ -50,22 +50,36 @@ class BinanceFuturesClient:
         order_type: str,
         quantity: str,
         price: Optional[str] = None,
+        stop_price: Optional[str] = None,
     ) -> Dict:
         path = "/fapi/v1/order"
         params = {
             "symbol": symbol,
             "side": side,
-            "type": order_type,
             "quantity": quantity,
             "timestamp": str(int(time.time() * 1000)),
             "newOrderRespType": "RESULT",
         }
 
-        if order_type == "LIMIT":
+        if order_type == "MARKET":
+            params["type"] = "MARKET"
+        elif order_type == "LIMIT":
             if price is None:
                 raise ValueError("PRICE is required for LIMIT orders")
-            params["price"] = price
-            params["timeInForce"] = "GTC"
+            params.update({"type": "LIMIT", "price": price, "timeInForce": "GTC"})
+        elif order_type == "STOP_LIMIT":
+            if price is None or stop_price is None:
+                raise ValueError("price and stop_price are required for STOP_LIMIT orders")
+            params.update(
+                {
+                    "type": "STOP",
+                    "price": price,
+                    "stopPrice": stop_price,
+                    "timeInForce": "GTC",
+                }
+            )
+        else:
+            raise ValueError(f"Unsupported order type: {order_type}")
 
         params["signature"] = self._sign(params)
         return self._post(path, params)

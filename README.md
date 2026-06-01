@@ -4,7 +4,8 @@ A small Python CLI application for placing Binance Futures Testnet orders (USDT-
 
 ## Features
 
-- Place `MARKET` and `LIMIT` orders
+- Place `MARKET`, `LIMIT`, and `STOP_LIMIT` orders
+- Run `TWAP` orders by splitting a large market order into timed slices
 - Support both `BUY` and `SELL`
 - CLI input validation using `argparse`
 - Structured client/API layer and command layer
@@ -37,6 +38,8 @@ $env:BINANCE_API_KEY = "your_testnet_api_key"
 $env:BINANCE_API_SECRET = "your_testnet_secret_key"
 ```
 
+> Alternatively, you can pass credentials via `--api-key` and `--api-secret` when running the CLI.
+
 4. Optionally set a custom base URL (defaults to Binance Futures testnet):
 
 ```powershell
@@ -55,6 +58,18 @@ python cli.py --symbol BTCUSDT --side BUY --order-type MARKET --quantity 0.001
 
 ```powershell
 python cli.py --symbol BTCUSDT --side SELL --order-type LIMIT --quantity 0.001 --price 65000
+```
+
+### Place a STOP_LIMIT order
+
+```powershell
+python cli.py --symbol BTCUSDT --side SELL --order-type STOP_LIMIT --quantity 0.001 --price 65000 --stop-price 64900
+```
+
+### Place a TWAP order
+
+```powershell
+python cli.py --symbol BTCUSDT --side BUY --order-type TWAP --quantity 0.005 --slices 5 --interval 15
 ```
 
 ## Output
