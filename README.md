@@ -1,0 +1,77 @@
+# Binance Futures Testnet Trading Bot
+
+A small Python CLI application for placing Binance Futures Testnet orders (USDT-M) with structured code, logging, and validation.
+
+## Features
+
+- Place `MARKET` and `LIMIT` orders
+- Support both `BUY` and `SELL`
+- CLI input validation using `argparse`
+- Structured client/API layer and command layer
+- Logs requests, responses, and errors to `logs/trading_bot.log`
+
+## Requirements
+
+- Python 3.8+
+- `requests`
+
+## Setup
+
+1. Create a Python virtual environment:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+2. Install dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+3. Set environment variables with your Binance Futures testnet credentials:
+
+```powershell
+$env:BINANCE_API_KEY = "your_testnet_api_key"
+$env:BINANCE_API_SECRET = "your_testnet_secret_key"
+```
+
+4. Optionally set a custom base URL (defaults to Binance Futures testnet):
+
+```powershell
+$env:BINANCE_BASE_URL = "https://testnet.binancefuture.com"
+```
+
+## Usage
+
+### Place a MARKET order
+
+```powershell
+python cli.py --symbol BTCUSDT --side BUY --order-type MARKET --quantity 0.001
+```
+
+### Place a LIMIT order
+
+```powershell
+python cli.py --symbol BTCUSDT --side SELL --order-type LIMIT --quantity 0.001 --price 65000
+```
+
+## Output
+
+The CLI prints:
+
+- order request summary
+- order response details
+- success/failure message
+
+## Logs
+
+All request/response and error details are logged to `logs/trading_bot.log`.
+
+## Assumptions
+
+- Binance Futures testnet credentials are provided through environment variables.
+- `MARKET` orders do not require a `price` value.
+- `LIMIT` orders use `GTC` time-in-force.
+- The application is intentionally lightweight and CLI-focused.
