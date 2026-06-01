@@ -75,3 +75,11 @@ All request/response and error details are logged to `logs/trading_bot.log`.
 - `MARKET` orders do not require a `price` value.
 - `LIMIT` orders use `GTC` time-in-force.
 - The application is intentionally lightweight and CLI-focused.
+
+## Author
+
+**Divyansh Mishra**
+
+- B.Tech CSE | Software Developer | Web3 & Trading Systems Enthusiast
+- Contact: divyanshm.code@gmail.com
+- GitHub: https://github.com/DivyanshM30
