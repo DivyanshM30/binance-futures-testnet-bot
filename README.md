@@ -4,10 +4,11 @@ A small Python CLI application for placing Binance Futures Testnet orders (USDT-
 
 ## Features
 
-- Place `MARKET`, `LIMIT`, and `STOP_LIMIT` orders
+- Place `MARKET`, `LIMIT`, `STOP_LIMIT`, `TWAP`, and `GRID` orders
 - Run `TWAP` orders by splitting a large market order into timed slices
+- Run `GRID` orders by placing a ladder of limit orders across a price range
 - Support both `BUY` and `SELL`
-- CLI input validation using `argparse`
+- Enhanced interactive CLI mode with prompts and validation
 - Structured client/API layer and command layer
 - Logs requests, responses, and errors to `logs/trading_bot.log`
 
@@ -70,6 +71,18 @@ python cli.py --symbol BTCUSDT --side SELL --order-type STOP_LIMIT --quantity 0.
 
 ```powershell
 python cli.py --symbol BTCUSDT --side BUY --order-type TWAP --quantity 0.005 --slices 5 --interval 15
+```
+
+### Place a GRID order
+
+```powershell
+python cli.py --symbol BTCUSDT --side BUY --order-type GRID --quantity 0.01 --min-price 62000 --max-price 65000 --slices 5
+```
+
+### Run in interactive mode
+
+```powershell
+python cli.py --interactive
 ```
 
 ## Output

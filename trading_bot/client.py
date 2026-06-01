@@ -25,6 +25,27 @@ class BinanceFuturesClient:
         query_string = "&".join([f"{key}={params[key]}" for key in sorted(params)])
         return hmac.new(self.secret_key, query_string.encode("utf-8"), hashlib.sha256).hexdigest()
 
+    def get_price(self, symbol: str) -> str:
+        path = "/fapi/v1/ticker/price"
+        params = {"symbol": symbol}
+        url = f"{self.base_url}{path}"
+
+        try:
+            logger.info("PRICE %s %s", url, params)
+            response = self.session.get(url, params=params, timeout=15)
+            response.raise_for_status()
+            data = response.json()
+            logger.info("PRICE_RECV %s", data)
+            return data["price"]
+        except requests.exceptions.RequestException as exc:
+            message = f"Network or HTTP error while fetching symbol price: {exc}"
+            logger.exception(message)
+            raise RuntimeError(message) from exc
+        except ValueError as exc:
+            message = f"Received invalid JSON response for ticker price: {exc}"
+            logger.exception(message)
+            raise RuntimeError(message) from exc
+
     def _post(self, path: str, params: Dict[str, str]) -> Dict:
         url = f"{self.base_url}{path}"
         try:

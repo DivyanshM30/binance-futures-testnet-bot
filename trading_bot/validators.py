@@ -1,4 +1,5 @@
 from decimal import Decimal, InvalidOperation
+from typing import Tuple
 
 
 class OrderValidationError(ValueError):
@@ -21,8 +22,8 @@ def validate_side(side: str) -> str:
 
 def validate_order_type(order_type: str) -> str:
     normalized = order_type.strip().upper().replace("-", "_")
-    if normalized not in {"MARKET", "LIMIT", "STOP_LIMIT", "TWAP"}:
-        raise OrderValidationError("order type must be MARKET, LIMIT, STOP_LIMIT, or TWAP")
+    if normalized not in {"MARKET", "LIMIT", "STOP_LIMIT", "TWAP", "GRID"}:
+        raise OrderValidationError("order type must be MARKET, LIMIT, STOP_LIMIT, TWAP, or GRID")
     return normalized
 
 
@@ -68,3 +69,11 @@ def validate_interval(interval: str) -> int:
     if value < 0:
         raise OrderValidationError("interval must be zero or greater")
     return value
+
+
+def validate_grid_prices(min_price: str, max_price: str) -> Tuple[str, str]:
+    min_price_value = validate_price(min_price)
+    max_price_value = validate_price(max_price)
+    if float(max_price_value) <= float(min_price_value):
+        raise OrderValidationError("max price must be greater than min price for GRID orders")
+    return min_price_value, max_price_value
